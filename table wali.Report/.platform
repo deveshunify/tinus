@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "table wali"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "08147827-2943-8b93-4cf5-ee1418a9bd1e"
+  }
+}

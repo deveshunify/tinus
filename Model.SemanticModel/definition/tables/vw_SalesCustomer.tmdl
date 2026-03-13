@@ -1,0 +1,47 @@
+table vw_SalesCustomer
+	lineageTag: c392615e-f97f-4136-99e2-608016b03b98
+	sourceLineageTag: [dbo].[vw_SalesCustomer]
+
+	column SalesID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 1cdc33c3-b813-447a-9245-09482a9935a4
+		sourceLineageTag: SalesID
+		summarizeBy: count
+		sourceColumn: SalesID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: 522d73ac-3125-49f1-8988-44f55bdefc93
+		sourceLineageTag: CustomerName
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalAmount
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(12, 2)
+		lineageTag: 5e03587e-c467-4b70-8e6d-b76b20f8a89f
+		sourceLineageTag: TotalAmount
+		summarizeBy: sum
+		sourceColumn: TotalAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	partition vw_SalesCustomer = entity
+		mode: directLake
+		source
+			entityName: vw_SalesCustomer
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+
